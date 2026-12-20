@@ -1,0 +1,13 @@
+name: zihan-analytics
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - notebook>=7
+  - jupyterlab>=4
+  - ipykernel
+  - pandas=2.2.3
+  - numpy=2.3.5
+  - matplotlib=3.10
+  - scikit-learn=1.8
+  - scipy=1.17
