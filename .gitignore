@@ -1,0 +1,14 @@
+# Keep source extracts, identifiers and local Power BI caches out of Git.
+data/
+*.zip
+*.db
+*.sqlite
+*.pbix
+.pbi/
+*.pbiCache
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+.DS_Store
