@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1080" height="398" viewBox="0 0 1080 398">
+<title id="title">The sales lead changes when both consoles share the title</title><desc id="desc">Xbox 360 leads with all listed rows and after ambiguous keys are removed. PS3 leads by 9.90 million copies for the same 675 releases.</desc>
+<rect width="1080" height="398" fill="#f6f9fa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="8" height="398" fill="#2858ad"/>
+<text x="42" y="41" fill="#2858ad" font-size="16" font-weight="700" text-anchor="start">01   /   VIDEO GAMES</text>
+<text x="1034" y="41" fill="#2858ad" font-size="16" font-weight="700" text-anchor="end">PS3 AND XBOX 360    /    RELEASES FROM 2007 TO 2013</text>
+<text x="42" y="87" fill="#102f40" font-size="31" font-weight="700" text-anchor="start">The sales lead changes when both consoles share the title</text>
+<text x="42" y="142" fill="#475f70" font-size="17" font-weight="700" text-anchor="start">Catalogue</text>
+<text x="370" y="142" fill="#475f70" font-size="17" font-weight="700" text-anchor="start">Xbox 360 leads</text>
+<text x="650" y="142" fill="#475f70" font-size="17" font-weight="700" text-anchor="start">PS3 leads</text>
+<text x="915" y="142" fill="#475f70" font-size="17" font-weight="700" text-anchor="end">Xbox 360</text>
+<text x="1034" y="142" fill="#475f70" font-size="17" font-weight="700" text-anchor="end">PS3</text>
+<text x="42" y="191" fill="#102f40" font-size="20" font-weight="400" text-anchor="start">All listed releases</text>
+<rect x="489.3" y="173" width="50.7" height="24" fill="#006c65"/>
+<text x="480.3" y="191" fill="#006c65" font-size="19" font-weight="700" text-anchor="end">2.60m</text>
+<text x="915" y="191" fill="#102f40" font-size="20" font-weight="400" text-anchor="end">859.11</text>
+<text x="1034" y="191" fill="#102f40" font-size="20" font-weight="400" text-anchor="end">856.51</text>
+<text x="42" y="252" fill="#102f40" font-size="20" font-weight="400" text-anchor="start">Unique keys only</text>
+<rect x="439.185" y="234" width="100.815" height="24" fill="#006c65"/>
+<text x="430.185" y="252" fill="#006c65" font-size="19" font-weight="700" text-anchor="end">5.17m</text>
+<text x="915" y="252" fill="#102f40" font-size="20" font-weight="400" text-anchor="end">859.11</text>
+<text x="1034" y="252" fill="#102f40" font-size="20" font-weight="400" text-anchor="end">853.94</text>
+<text x="42" y="313" fill="#102f40" font-size="20" font-weight="700" text-anchor="start">675 matched releases</text>
+<rect x="540" y="295" width="193.05" height="24" fill="#2858ad"/>
+<text x="742.05" y="313" fill="#2858ad" font-size="19" font-weight="700" text-anchor="start">9.90m</text>
+<text x="915" y="313" fill="#102f40" font-size="20" font-weight="400" text-anchor="end">625.11</text>
+<text x="1034" y="313" fill="#102f40" font-size="20" font-weight="400" text-anchor="end">635.01</text>
+<rect x="539" y="154" width="2" height="174" fill="#102f40"/>
+<rect x="42" y="338" width="992" height="1" fill="#d5e2e7"/>
+<text x="42" y="374" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">Millions of copies. The last row compares games with the same title and release year on both platforms.</text>
+</g></svg>

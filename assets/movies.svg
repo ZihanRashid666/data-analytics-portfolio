@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1080" height="572" viewBox="0 0 1080 572">
+<title id="title">Three ways to rank the same eight movie genres</title><desc id="desc">Action leads in total gross, animation in median gross and horror in median gross divided by production budget.</desc>
+<rect width="1080" height="572" fill="#f6f9fa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="8" height="572" fill="#b04420"/>
+<text x="42" y="41" fill="#b04420" font-size="16" font-weight="700" text-anchor="start">02   /   MOVIES</text>
+<text x="1034" y="41" fill="#b04420" font-size="16" font-weight="700" text-anchor="end">MOVIE INDUSTRY    /    2010–2019</text>
+<text x="42" y="87" fill="#102f40" font-size="31" font-weight="700" text-anchor="start">Three ways to rank the same eight movie genres</text>
+<text x="42" y="137" fill="#475f70" font-size="17" font-weight="700" text-anchor="start">Genre</text>
+<text x="244" y="137" fill="#475f70" font-size="17" font-weight="700" text-anchor="end">Films</text>
+<rect x="35" y="156" width="1010" height="41" fill="#EBF1F4"/>
+<text x="42" y="184" fill="#102f40" font-size="19" font-weight="400" text-anchor="start">Action</text>
+<text x="244" y="184" fill="#475f70" font-size="18" font-weight="400" text-anchor="end">547</text>
+<text x="42" y="227" fill="#102f40" font-size="19" font-weight="400" text-anchor="start">Animation</text>
+<text x="244" y="227" fill="#475f70" font-size="18" font-weight="400" text-anchor="end">134</text>
+<rect x="35" y="242" width="1010" height="41" fill="#EBF1F4"/>
+<text x="42" y="270" fill="#102f40" font-size="19" font-weight="400" text-anchor="start">Comedy</text>
+<text x="244" y="270" fill="#475f70" font-size="18" font-weight="400" text-anchor="end">423</text>
+<text x="42" y="313" fill="#102f40" font-size="19" font-weight="400" text-anchor="start">Adventure</text>
+<text x="244" y="313" fill="#475f70" font-size="18" font-weight="400" text-anchor="end">100</text>
+<rect x="35" y="328" width="1010" height="41" fill="#EBF1F4"/>
+<text x="42" y="356" fill="#102f40" font-size="19" font-weight="400" text-anchor="start">Drama</text>
+<text x="244" y="356" fill="#475f70" font-size="18" font-weight="400" text-anchor="end">404</text>
+<text x="42" y="399" fill="#102f40" font-size="19" font-weight="400" text-anchor="start">Biography</text>
+<text x="244" y="399" fill="#475f70" font-size="18" font-weight="400" text-anchor="end">173</text>
+<rect x="35" y="414" width="1010" height="41" fill="#EBF1F4"/>
+<text x="42" y="442" fill="#102f40" font-size="19" font-weight="400" text-anchor="start">Horror</text>
+<text x="244" y="442" fill="#475f70" font-size="18" font-weight="400" text-anchor="end">91</text>
+<text x="42" y="485" fill="#102f40" font-size="19" font-weight="400" text-anchor="start">Crime</text>
+<text x="244" y="485" fill="#475f70" font-size="18" font-weight="400" text-anchor="end">108</text>
+<text x="290" y="137" fill="#475f70" font-size="17" font-weight="700" text-anchor="start">Gross ($bn)</text>
+<rect x="290" y="171" width="139" height="14" fill="#2858ad"/>
+<text x="507" y="184" fill="#2858ad" font-size="19" font-weight="700" text-anchor="end">127.8</text>
+<rect x="290" y="214" width="52.3462" height="14" fill="#9DB2BE"/>
+<text x="507" y="227" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">48.1</text>
+<rect x="290" y="257" width="28.3407" height="14" fill="#9DB2BE"/>
+<text x="507" y="270" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">26.1</text>
+<rect x="290" y="300" width="23.8934" height="14" fill="#9DB2BE"/>
+<text x="507" y="313" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">22.0</text>
+<rect x="290" y="343" width="20.4061" height="14" fill="#9DB2BE"/>
+<text x="507" y="356" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">18.8</text>
+<rect x="290" y="386" width="11.4925" height="14" fill="#9DB2BE"/>
+<text x="507" y="399" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">10.6</text>
+<rect x="290" y="429" width="7.61882" height="14" fill="#9DB2BE"/>
+<text x="507" y="442" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">7.0</text>
+<rect x="290" y="472" width="6.07128" height="14" fill="#9DB2BE"/>
+<text x="507" y="485" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">5.6</text>
+<text x="550" y="137" fill="#475f70" font-size="17" font-weight="700" text-anchor="start">Median gross ($m)</text>
+<rect x="550" y="171" width="56.5722" height="14" fill="#9DB2BE"/>
+<text x="767" y="184" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">111.9</text>
+<rect x="550" y="214" width="139" height="14" fill="#006c65"/>
+<text x="767" y="227" fill="#006c65" font-size="19" font-weight="700" text-anchor="end">275.0</text>
+<rect x="550" y="257" width="15.3783" height="14" fill="#9DB2BE"/>
+<text x="767" y="270" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">30.4</text>
+<rect x="550" y="300" width="46.3725" height="14" fill="#9DB2BE"/>
+<text x="767" y="313" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">91.7</text>
+<rect x="550" y="343" width="5.65491" height="14" fill="#9DB2BE"/>
+<text x="767" y="356" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">11.2</text>
+<rect x="550" y="386" width="12.4141" height="14" fill="#9DB2BE"/>
+<text x="767" y="399" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">24.6</text>
+<rect x="550" y="429" width="20.9067" height="14" fill="#9DB2BE"/>
+<text x="767" y="442" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">41.4</text>
+<rect x="550" y="472" width="6.5459" height="14" fill="#9DB2BE"/>
+<text x="767" y="485" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">13.0</text>
+<text x="810" y="137" fill="#475f70" font-size="17" font-weight="700" text-anchor="start">Median gross / budget</text>
+<rect x="810" y="171" width="43.7269" height="14" fill="#9DB2BE"/>
+<text x="1027" y="184" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">2.33×</text>
+<rect x="810" y="214" width="66.5125" height="14" fill="#9DB2BE"/>
+<text x="1027" y="227" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">3.54×</text>
+<rect x="810" y="257" width="47.6908" height="14" fill="#9DB2BE"/>
+<text x="1027" y="270" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">2.54×</text>
+<rect x="810" y="300" width="50.9897" height="14" fill="#9DB2BE"/>
+<text x="1027" y="313" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">2.71×</text>
+<rect x="810" y="343" width="46.2248" height="14" fill="#9DB2BE"/>
+<text x="1027" y="356" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">2.46×</text>
+<rect x="810" y="386" width="35.1312" height="14" fill="#9DB2BE"/>
+<text x="1027" y="399" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">1.87×</text>
+<rect x="810" y="429" width="139" height="14" fill="#b04420"/>
+<text x="1027" y="442" fill="#b04420" font-size="19" font-weight="700" text-anchor="end">7.39×</text>
+<rect x="810" y="472" width="33.8111" height="14" fill="#9DB2BE"/>
+<text x="1027" y="485" fill="#102f40" font-size="19" font-weight="400" text-anchor="end">1.80×</text>
+<rect x="42" y="512" width="992" height="1" fill="#d5e2e7"/>
+<text x="42" y="548" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">Scales differ by column. Gross uses reported values. Multiples use films with a recorded gross and budget.</text>
+</g></svg>

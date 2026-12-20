@@ -1,0 +1,56 @@
+Genre,Market,PS3_m,Xbox_m,PS3_wins,Xbox_wins,Ties,Gap_m,Titles
+Action,North America,84.21,114.68,44,143,18,-30.47,205
+Action,Europe,80.79,62.99,152,32,21,17.8,205
+Action,Japan,13.73,2.03,86,2,117,11.7,205
+Action,Other regions,33.84,17.7,176,9,20,16.14,205
+Action,Global,212.47,197.54,125,69,11,14.93,205
+Adventure,North America,4.74,6.63,2,8,6,-1.89,16
+Adventure,Europe,4.58,3.23,11,0,5,1.35,16
+Adventure,Japan,0.68,0.22,7,0,9,0.46,16
+Adventure,Other regions,1.85,0.99,11,0,5,0.86,16
+Adventure,Global,11.86,11.1,11,4,1,0.76,16
+Fighting,North America,20.5,21.05,18,24,3,-0.55,45
+Fighting,Europe,12.18,8.17,37,3,5,4.01,45
+Fighting,Japan,3.45,0.7,30,0,15,2.75,45
+Fighting,Other regions,5.55,2.78,38,1,6,2.77,45
+Fighting,Global,41.71,32.72,34,9,2,8.99,45
+Misc,North America,15.78,24.31,10,39,6,-8.53,55
+Misc,Europe,7.14,7.27,26,16,13,-0.13,55
+Misc,Japan,0.16,0.02,3,0,52,0.14,55
+Misc,Other regions,3.59,2.94,30,7,18,0.65,55
+Misc,Global,26.78,34.53,19,35,1,-7.75,55
+Platform,North America,3.68,4.78,6,10,1,-1.1,17
+Platform,Europe,4.15,3.12,13,2,2,1.03,17
+Platform,Japan,0.09,0.02,5,0,12,0.07,17
+Platform,Other regions,1.65,0.84,14,0,3,0.81,17
+Platform,Global,9.53,8.76,12,4,1,0.77,17
+Racing,North America,14.58,16.66,16,39,9,-2.08,64
+Racing,Europe,18.98,14.73,43,12,9,4.25,64
+Racing,Japan,0.73,0.11,20,0,44,0.62,64
+Racing,Other regions,7.48,3.5,52,4,8,3.98,64
+Racing,Global,41.78,35.06,43,21,0,6.72,64
+Role-Playing,North America,13.34,20.49,6,17,0,-7.15,23
+Role-Playing,Europe,10.77,9.27,18,4,1,1.5,23
+Role-Playing,Japan,3.99,0.58,15,1,7,3.41,23
+Role-Playing,Other regions,4.48,2.87,20,2,1,1.61,23
+Role-Playing,Global,32.56,33.25,12,10,1,-0.69,23
+Shooter,North America,63.62,103.28,10,90,7,-39.66,107
+Shooter,Europe,58.75,49.96,62,34,11,8.79,107
+Shooter,Japan,6.49,1.55,50,4,53,4.94,107
+Shooter,Other regions,23.51,14.99,83,8,16,8.52,107
+Shooter,Global,152.38,169.8,45,57,5,-17.42,107
+Simulation,North America,2.55,3.03,6,6,1,-0.48,13
+Simulation,Europe,2.23,1.71,11,2,0,0.52,13
+Simulation,Japan,0.49,0.12,6,0,7,0.37,13
+Simulation,Other regions,0.89,0.44,12,0,1,0.45,13
+Simulation,Global,6.17,5.3,11,2,0,0.87,13
+Sports,North America,42.73,59.66,27,82,15,-16.93,124
+Sports,Europe,36.86,26.18,72,14,38,10.68,124
+Sports,Japan,3.0,0.24,24,0,100,2.76,124
+Sports,Other regions,14.27,7.88,74,29,21,6.39,124
+Sports,Global,96.72,93.96,58,59,7,2.76,124
+Strategy,North America,1.46,1.91,2,4,0,-0.45,6
+Strategy,Europe,1.07,0.9,4,2,0,0.17,6
+Strategy,Japan,0.04,0.01,2,0,4,0.03,6
+Strategy,Other regions,0.48,0.28,6,0,0,0.2,6
+Strategy,Global,3.05,3.09,3,3,0,-0.04,6

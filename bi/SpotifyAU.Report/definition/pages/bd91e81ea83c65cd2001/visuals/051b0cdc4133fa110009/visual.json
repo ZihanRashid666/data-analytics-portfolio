@@ -1,0 +1,186 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "051b0cdc4133fa110009",
+  "position": {
+    "x": 464,
+    "y": 475,
+    "width": 800,
+    "height": 268,
+    "z": 9000,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Charts"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Charts.Month",
+              "nativeQueryRef": "Month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Charts"
+                    }
+                  },
+                  "Property": "Chart entries"
+                }
+              },
+              "queryRef": "Charts.Chart entries",
+              "nativeQueryRef": "Chart entries"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Charts"
+                    }
+                  },
+                  "Property": "Outside entries"
+                }
+              },
+              "queryRef": "Charts.Outside entries",
+              "nativeQueryRef": "Outside entries"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Charts"
+                    }
+                  },
+                  "Property": "Entry gap"
+                }
+              },
+              "queryRef": "Charts.Entry gap",
+              "nativeQueryRef": "Entry gap"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Charts"
+                    }
+                  },
+                  "Property": "AU streams"
+                }
+              },
+              "queryRef": "Charts.AU streams",
+              "nativeQueryRef": "AU streams"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Charts"
+                    }
+                  },
+                  "Property": "Outside streams"
+                }
+              },
+              "queryRef": "Charts.Outside streams",
+              "nativeQueryRef": "Outside streams"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Charts"
+                    }
+                  },
+                  "Property": "Stream gap"
+                }
+              },
+              "queryRef": "Charts.Stream gap",
+              "nativeQueryRef": "Stream gap"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Charts"
+                  }
+                },
+                "Property": "Month"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Australian chart entries and streams by month'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#123747'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

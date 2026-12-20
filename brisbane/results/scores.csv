@@ -1,3 +1,0 @@
-model,days,rain,brier,roc_auc,average_precision
-seasonal,892,188,0.162813303,0.618570176,0.31061407
-logistic,892,188,0.133832097,0.791759853,0.533527927

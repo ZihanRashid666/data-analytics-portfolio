@@ -1,6 +1,0 @@
-split,days,rain,label_pairs_checked
-boundary,1,1,1
-no label,32,0,0
-test,892,188,891
-training,1571,375,1569
-validation,697,145,696

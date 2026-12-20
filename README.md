@@ -1,66 +1,73 @@
-# Zihan Rashid | Python data analytics
+# Zihan Rashid | Entertainment data analytics
 
-Three business questions, each explored in a standalone Jupyter notebook. Open any notebook to see the Python code, charts and results directly on GitHub.
+**Python · pandas · SQL · Power BI**
 
-| Open a notebook | Decision | Try changing |
+Three decisions for a games publisher, a film buyer and an Australian music editor. Each Jupyter notebook starts with a question, checks the source records and turns the findings into a recommendation.
+
+| Open a Python notebook | What to look for | Change one input |
 | --- | --- | --- |
-| [01 · Delivery delays](01_Delivery_Analytics.ipynb) | Which five routes should an operations team review first? | `route_budget` |
-| [02 · Brisbane rain](02_Brisbane_Rain.ipynb) | When should a field team start preparing for wet weather? | `miss_cost` |
-| [03 · Player retention](03_Retention_AB_Test.ipynb) | Should a game move its first progress gate from level 30 to 40? | `planned_share` |
+| [01 · PS3 vs Xbox 360](01_Console_Sales.ipynb) | Matching the same releases reverses the sales lead | Set `genre` to `"Shooter"` |
+| [02 · Movie box office](02_Movie_Box_Office.ipynb) | Three measures give three different genre leaders | Set `budget_floor_m` to `10` |
+| [03 · Spotify Australia](03_Spotify_Australia.ipynb) | The global Top 20 misses almost a quarter of local Top 20 streams | Change `global_depth` to `100` |
 
-**[Download the projects as a ZIP](https://github.com/ZihanRashid666/data-analytics-portfolio/archive/refs/heads/main.zip)** · [Kaggle sources and licences](DATA.md) · [Automated checks](tests/)
+[Download the portfolio ZIP](https://github.com/ZihanRashid666/data-analytics-portfolio/archive/refs/heads/main.zip) · [Kaggle sources](DATA.md) · [10 CSV reports](results/) · [SQL checks](sql/) · [Power BI files](bi/)
 
-## 01 · Delivery operations
+## 01 · Which console sold more copies of the same games?
 
-**A team with five review slots should start with routes that had the most delays.** Those routes accounted for 841 of 1,528 late deliveries in the next four months. Choosing the five busiest routes covered 780. With only one slot, the busiest route wins. The choice depends on the team's capacity.
+Xbox 360 leads by 2.60 million copies across the listed PS3 and Xbox 360 releases from 2007 to 2013. Match each game on title and release year and the lead switches to PS3 by 9.90 million. The difference comes from which games enter the comparison.
 
-![Coverage of future delays under three route ranking rules](assets/delivery.svg)
+![The Xbox 360 lead of 2.60 million across all rows becomes a PS3 lead of 9.90 million across 675 matched releases](assets/games.svg)
 
-[Open the pandas notebook](01_Delivery_Analytics.ipynb) · [See how orders were counted](delivery/) · [Compare the SQLite query](delivery/lanes.sql) · [Explore the Power BI project](bi/)
+**A publisher should split the comparison by territory.** For 298 of the 675 matches, Xbox 360 leads in North America while PS3 leads in Europe. Just 11 matches go the other way. *Grand Theft Auto V* is one of the 298. The notebook also shows how the source’s unusual label for *FIFA Soccer 13* changes two genre totals.
 
-## 02 · Brisbane field planning
+[Python notebook](01_Console_Sales.ipynb) · [SQL join](sql/games.sql) · [Regional totals](results/games_regions.csv) · [Genre detail](results/games_genres.csv)
 
-**Use the alert to trigger a low-cost check before committing staff.** At the selected threshold, the model missed 55 wet days and raised 198 false alarms across 892 test days. The seasonal rule missed 88 and raised 240. Even with that improvement, just 40% of the model's alerts were correct.
+## 02 · What does a box office ranking reward?
 
-![Improvement in weighted errors for four assumed costs of missing rain](assets/brisbane.svg)
+For 2,000 films from 2010 to 2019, the answer depends on whether a buyer wants total box office, the typical gross per film or gross relative to production budget. The comparison below includes genres with at least 50 films with both financial fields.
 
-[Open the scikit-learn notebook](02_Brisbane_Rain.ipynb) · [Read the evaluation design](brisbane/) · [Compare the thresholds](brisbane/results/policies.csv)
+![Action leads on total gross, animation on median gross and horror on median gross-to-budget multiple](assets/movies.svg)
 
-## 03 · Product experimentation
+**A buyer should check budget coverage before comparing genres.** Only 1,516 films have both measures. In horror, raising the minimum budget to 5 million lowers the median multiple from 7.39× to 5.49×. Marketing expenses, distribution fees and cinema revenue splits are unavailable, so the multiple cannot establish profitability.
 
-**Keep the first gate at level 30 while checking assignment logs.** Of 90,189 players, 19.02% in the level-30 group and 18.20% in the level-40 group returned on day seven. The difference is more convincing than the day-one result. The planned allocation is missing from the dataset.
+[Python notebook](02_Movie_Box_Office.ipynb) · [SQL medians](sql/movies.sql) · [Genre scorecard](results/movies_genres.csv) · [Budget filters](results/movies_floors.csv)
 
-![Differences in return rates on day one and day seven with confidence intervals](assets/retention.svg)
+## 03 · What does a global music shortlist miss in Australia?
 
-[Open the SciPy notebook](03_Retention_AB_Test.ipynb) · [Read the experiment audit](retention/) · [Inspect the estimates](retention/results/effects.csv)
+The global Top 20 omitted 2,078 of 7,200 Australian Top 20 chart entries on the same dates. Those entries accounted for 234.88 million streams in the 2017 sample. One song can appear on many dates.
 
-## Run in Anaconda
+![Australian entries outside the global Top 20 range from 3% at positions 1–5 to 61.5% at positions 16–20](assets/music.svg)
 
-1. Download the ZIP and extract it to a writable folder.
-2. In **Anaconda Navigator**, launch **JupyterLab** or **Jupyter Notebook**. Open one of the three `.ipynb` files with a Python 3 kernel.
-3. Choose **Run → Run All Cells**. The first run downloads that study's archive from Kaggle into `data/`. If the download requires sign-in, follow the [manual download instructions](DATA.md).
-4. Find the **Try it** prompt, edit the suggested value and run the cells again. The saved conclusions describe the original settings.
+**An editor could start with the global Top 50, then check the Australian chart.** Expanding the shortlist from 20 to 50 raises historical coverage of Australian Top 20 streams from 75.97% to 94.06%. Most of the remaining editorial work should focus on the lower local positions. This measures which recordings appear on each list. It cannot estimate the effect of playlist placement.
 
-Each notebook runs independently. An environment file is included for a clean setup in Anaconda Prompt.
+[Python notebook](03_Spotify_Australia.ipynb) · [SQL reconciliation](sql/music.sql) · [Monthly report](results/music_monthly.csv) · [Power BI walkthrough](bi/)
+
+## Run the notebooks with Anaconda
+
+1. Extract the [ZIP](https://github.com/ZihanRashid666/data-analytics-portfolio/archive/refs/heads/main.zip) to a writable folder.
+2. Launch **JupyterLab** or **Jupyter Notebook** in Anaconda Navigator. Open any of the three `.ipynb` files with a Python 3 kernel.
+3. Select **Run → Run All Cells**. The first run retrieves the study’s Kaggle ZIP under `data/` and saves summaries under `results/`. See [manual downloads](DATA.md) if Kaggle requests sign-in.
+4. Find **Try it**, edit the indicated value and run the remaining cells again. The written findings describe the default settings.
+
+Each notebook works on its own with pandas, NumPy and Matplotlib. The charts and tables are saved for viewing without a local installation. To create a clean environment, run the following in Anaconda Prompt from the project directory.
 
 ```bash
 conda env create -f environment.yml
-conda activate zihan-analytics
+conda activate entertainment-analytics
 jupyter lab
 ```
 
-## Reproduce the exports and checks
+### Reconcile the reports
 
-The supplementary Python scripts create the CSV summaries, GitHub figures and Power BI project. Run these commands from the extracted project folder. The first command is only needed in a Python environment without the listed packages.
+Run all three notebooks first. The following commands compare the main tables with independent SQLite queries, regenerate the figures and the Power BI project, and run automated checks.
 
 ```bash
-python -m pip install -r requirements.txt
-python run.py --download
+python audit.py
 python charts.py
 python -m bi.build
 python -m unittest discover -s tests -v
 ```
 
-Use `python run.py brisbane --download` to rebuild a single study. Other choices are `delivery` and `retention`. The tests use the committed outputs and run three additional source checks when the Kaggle archives are available. The delivery runner uses SQLite, providing an independent check on the pandas notebook.
+For a single study, use `python audit.py games`, `python audit.py movies` or `python audit.py music`. The checks compare the underlying CSV files with recorded checksums. Tests that use the raw archives skip when they are absent.
 
-These are AI-assisted portfolio studies using historical public data. All reported outcomes come from the supplied analysis. The operational scenarios are illustrative. See [source credits and usage conditions](DATA.md), including the [Olist licence](https://creativecommons.org/licenses/by-nc-sa/4.0/) for the derived delivery chart and summaries.
+These are AI-assisted portfolio projects based on historical Kaggle snapshots. All calculations are available for review. The commercial scenarios are illustrative and the original data files stay local.

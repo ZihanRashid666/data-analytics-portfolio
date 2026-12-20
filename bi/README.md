@@ -1,29 +1,26 @@
-# Delivery review in Power BI
+# Spotify Australia in Power BI
 
-**Question** — Where did orders arrive late, and which routes account for the largest share of delays?
+[Open the Python analysis](../03_Spotify_Australia.ipynb) · [View the 48 aggregate rows](../results/music_bands.csv) · [Read the DAX measures](SpotifyAU.SemanticModel/model.bim)
 
-[View the SQL analysis](../delivery/) or [download the complete project](https://github.com/ZihanRashid666/data-analytics-portfolio/archive/refs/heads/main.zip). Unzip it and open `bi/Delivery.pbip` in a current Power BI Desktop for Windows. Keep both sibling folders beside the file. Select **Refresh** to load the embedded table. No account, database credentials or local source paths are embedded in the model.
+This optional report compares Australian Top 20 entries with the global Top 20 on 360 dates in 2017. Download the [project ZIP](https://github.com/ZihanRashid666/data-analytics-portfolio/archive/refs/heads/main.zip), extract it, then open `bi/SpotifyAU.pbip` in Power BI Desktop for Windows. Keep both sibling directories with it. Select **Refresh** to load the embedded aggregate data.
 
-## A two-minute review
+## Three checks for the reader
 
-1. With the slicers cleared, check for **27,904 delivered orders**, **1,528 late** and a **5.48% late rate**.
-2. Select **Top five by past delays**. Their share should be **55.0%** of all late orders, while the late rate within these five routes is **5.48%**. Those percentages have different denominators.
-3. Clear the review filter and switch from July to August. The late rate rises from **1.34%** to **6.71%**. Check the mix of routes and the promised-date rules before interpreting this as an operational change.
-4. Compare SP-SP with SP-RJ. SP-SP contributes the most late deliveries. Of SP-RJ's 159 delays, 109 reached seven days. These two routes call for different reviews.
+| Filter | Chart entries | Outside global Top 20 | Entry gap | Stream gap |
+| --- | ---: | ---: | ---: | ---: |
+| All | 7,200 | 2,078 | 28.86% | 24.03% |
+| February only | 540 | 221 | 40.93% | 35.04% |
+| Australian positions 16–20 only | 1,800 | 1,107 | 61.50% | 60.82% |
 
-## How the report works
+Clear both slicers before each example. The position slicer refers to the Australian ranking. An entry is one recording on one date. Streams count only the plays reported for that recording on the Australian chart on that date.
 
-The [model](Delivery.SemanticModel/model.bim) contains one monthly fact table, five DAX measures and a Power Query table of aggregate counts. The [build script](build.py) reproduces the project files with `python -m bi.build` at the repository root. It reads the monthly export and the historical rank table. Each visible route is in the top ten under at least one rule. All remaining routes are pooled into **Other lanes**. The pool is a total across routes, so do not rank it as a single route.
+## Rebuild
+
+Run the music notebook, then `python -m bi.build` from the repository root. The Python script generates a local project with nine visuals, two slicers among them, and six measures. The two gap measures divide sums so a February entry receives the same weight as a January entry.
 
 ```dax
-Late rate = DIVIDE ( [Late orders], [Delivered orders] )
-Share of late orders =
-DIVIDE (
-    [Late orders],
-    CALCULATE ( [Late orders], REMOVEFILTERS ( Shipments[Lane], Shipments[Review] ) )
-)
+Entry gap = DIVIDE ( [Outside entries], [Chart entries] )
+Stream gap = DIVIDE ( [Outside streams], [AU streams] )
 ```
 
-The share keeps the selected month filter. The table is an illustrative historical snapshot with no connection to a production service. The project and report definitions were schema-checked and the embedded counts reconciled with SQL. Power BI Desktop rendering and DAX execution remain unverified.
-
-Derived from [Olist on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [data notes](../DATA.md).
+The project definitions were checked against Microsoft’s schemas. The embedded records reconcile to the notebook and the monthly SQL totals. Rendering and DAX execution in Power BI Desktop remain unverified.

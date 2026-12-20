@@ -1,7 +1,7 @@
-"""Build a portable Power BI project from aggregate order counts.
+"""Generate the Australian Spotify report using only the monthly aggregate export.
 
-The model has a single fact table with 4 months. Its Power Query data is inline,
-so a reviewer can refresh without credentials, path edits or customer data.
+The Power Query source is embedded, so refreshing the demo needs no account,
+external data connection, raw track record or local source path.
 """
 
 import csv
@@ -10,9 +10,9 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT.parent / "delivery" / "results"
-MODEL = ROOT / "Delivery.SemanticModel"
-REPORT = ROOT / "Delivery.Report"
+SOURCE = ROOT.parent / "results"
+MODEL = ROOT / "SpotifyAU.SemanticModel"
+REPORT = ROOT / "SpotifyAU.Report"
 DEFINITION = REPORT / "definition"
 PAGE_ID = "bd91e81ea83c65cd2001"
 BASE = "https://developer.microsoft.com/json-schemas/fabric/"
@@ -27,17 +27,15 @@ SCHEMAS = {
     "pbism": "item/semanticModel/definitionProperties/1.0.0",
     "platform": "gitIntegration/platformProperties/2.0.0",
 }
-DIMENSIONS = ["Month", "Lane", "Review"]
-COUNTS = ["Arrivals", "LateCount", "SevereCount"]
+DIMENSIONS = ["Month", "PositionBand"]
+COUNTS = ["Entries", "OutsideEntries", "Streams", "OutsideStreams"]
 MEASURES = {
-    "Delivered orders": ("SUM ( Shipments[Arrivals] )", "#,0"),
-    "Late orders": ("SUM ( Shipments[LateCount] )", "#,0"),
-    "Late rate": ("DIVIDE ( [Late orders], [Delivered orders] )", "0.00%"),
-    "At least 7 days late": ("SUM ( Shipments[SevereCount] )", "#,0"),
-    "Share of late orders": (
-        "DIVIDE ( [Late orders], CALCULATE ( [Late orders], REMOVEFILTERS ( Shipments[Lane], Shipments[Review] ) ) )",
-        "0.0%",
-    ),
+    "Chart entries": ("SUM ( Charts[Entries] )", "#,0"),
+    "Outside entries": ("SUM ( Charts[OutsideEntries] )", "#,0"),
+    "AU streams": ("SUM ( Charts[Streams] )", "#,0"),
+    "Outside streams": ("SUM ( Charts[OutsideStreams] )", "#,0"),
+    "Entry gap": ("DIVIDE ( [Outside entries], [Chart entries] )", "0.00%"),
+    "Stream gap": ("DIVIDE ( [Outside streams], [AU streams] )", "0.00%"),
 }
 
 
@@ -49,18 +47,15 @@ def save(path, data, kind=None):
 
 
 def rows():
-    with (SOURCE / "history.csv").open() as f:
-        selected = {r["lane"] for r in csv.DictReader(f) if int(r["count_rank"]) <= 5}
-    with (SOURCE / "monthly.csv").open() as f:
-        for r in csv.DictReader(f):
-            group = "Top five by past delays" if r["lane"] in selected else "All remaining routes"
+    with (SOURCE / "music_bands.csv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
             yield [
-                r["month"],
-                r["lane"],
-                group,
-                int(r["orders"]),
-                int(r["late"]),
-                int(r["week_late"]),
+                row["month"],
+                row["band"],
+                int(row["entries"]),
+                int(row["outside_entries"]),
+                int(row["streams"]),
+                int(row["outside_streams"]),
             ]
 
 
@@ -84,7 +79,7 @@ def build_model():
     expression = [
         "let",
         "    Source = #table(",
-        "        type table [Month = text, Lane = text, Review = text, Arrivals = Int64.Type, LateCount = Int64.Type, SevereCount = Int64.Type],",
+        "        type table [Month = text, PositionBand = text, Entries = Int64.Type, OutsideEntries = Int64.Type, Streams = Int64.Type, OutsideStreams = Int64.Type],",
         "        {",
         *[line + "," for line in data[:-1]],
         data[-1],
@@ -94,12 +89,12 @@ def build_model():
         "    Source",
     ]
     table = {
-        "name": "Shipments",
+        "name": "Charts",
         "columns": columns,
         "measures": measures,
         "partitions": [
             {
-                "name": "Shipments",
+                "name": "Charts",
                 "mode": "import",
                 "source": {"type": "m", "expression": expression},
             }
@@ -108,7 +103,7 @@ def build_model():
     save(
         MODEL / "model.bim",
         {
-            "name": "Delivery",
+            "name": "SpotifyAU",
             "compatibilityLevel": 1567,
             "model": {
                 "culture": "en-AU",
@@ -125,7 +120,7 @@ def field(k):
         raise KeyError(k)
     return {
         "Column" if k in DIMENSIONS else "Measure": {
-            "Expression": {"SourceRef": {"Entity": "Shipments"}},
+            "Expression": {"SourceRef": {"Entity": "Charts"}},
             "Property": k,
         }
     }
@@ -142,7 +137,11 @@ def visual(index, typ, title, rect, bindings, sort=None):
         "queryState": {
             role: {
                 "projections": [
-                    {"field": field(name), "queryRef": "Shipments." + name, "nativeQueryRef": name}
+                    {
+                        "field": field(name),
+                        "queryRef": "Charts." + name,
+                        "nativeQueryRef": name,
+                    }
                     for name in names
                 ]
             }
@@ -154,7 +153,9 @@ def visual(index, typ, title, rect, bindings, sort=None):
             "sort": [
                 {
                     "field": field(sort),
-                    "direction": "Ascending" if sort == "Month" else "Descending",
+                    "direction": "Ascending"
+                    if sort in ["Month", "PositionBand"]
+                    else "Descending",
                 }
             ]
         }
@@ -196,7 +197,7 @@ def visual(index, typ, title, rect, bindings, sort=None):
 
 def main():
     save(
-        ROOT / "Delivery.pbip",
+        ROOT / "SpotifyAU.pbip",
         {
             "version": "1.0",
             "artifacts": [{"report": {"path": REPORT.name}}],
@@ -208,13 +209,14 @@ def main():
         logical = str(
             uuid5(
                 NAMESPACE_URL,
-                "https://github.com/ZihanRashid666/data-analytics-portfolio/bi/" + path.name,
+                "https://github.com/ZihanRashid666/data-analytics-portfolio/bi/"
+                + path.name,
             )
         )
         save(
             path / ".platform",
             {
-                "metadata": {"type": kind, "displayName": "Delivery"},
+                "metadata": {"type": kind, "displayName": "SpotifyAU"},
                 "config": {"version": "2.0", "logicalId": logical},
             },
             "platform",
@@ -222,7 +224,10 @@ def main():
     build_model()
     save(
         REPORT / "definition.pbir",
-        {"version": "4.0", "datasetReference": {"byPath": {"path": "../" + MODEL.name}}},
+        {
+            "version": "4.0",
+            "datasetReference": {"byPath": {"path": "../" + MODEL.name}},
+        },
         "pbir",
     )
     save(DEFINITION / "version.json", {"version": "2.0.0"}, "version")
@@ -236,51 +241,62 @@ def main():
         DEFINITION / "pages" / PAGE_ID / "page.json",
         {
             "name": PAGE_ID,
-            "displayName": "Delivery review, May to August 2018",
+            "displayName": "Australia outside the global Top 20, 2017",
             "displayOption": "FitToPage",
             "width": 1280,
             "height": 760,
         },
         "page",
     )
-    visual(1, "slicer", "Arrival month", (16, 16, 200, 176), {"Values": ["Month"]})
-    visual(2, "slicer", "Review group", (225, 16, 235, 176), {"Values": ["Review"]})
+    visual(
+        1, "slicer", "Chart month in 2017", (16, 16, 200, 176), {"Values": ["Month"]}
+    )
+    visual(
+        2,
+        "slicer",
+        "Australian position",
+        (225, 16, 235, 176),
+        {"Values": ["PositionBand"]},
+    )
     for i, metric in enumerate(
-        ["Delivered orders", "Late orders", "Late rate", "Share of late orders"]
+        ["Chart entries", "Outside entries", "Entry gap", "Stream gap"]
     ):
-        visual(3 + i, "card", metric, (470 + 200 * i, 16, 192, 176), {"Values": [metric]})
+        visual(
+            3 + i, "card", metric, (470 + 200 * i, 16, 192, 176), {"Values": [metric]}
+        )
     visual(
         7,
         "clusteredBarChart",
-        "Late orders by seller and customer state",
-        (16, 208, 510, 535),
-        {"Category": ["Lane"], "Y": ["Late orders"]},
-        "Late orders",
+        "Outside global Top 20 by AU rank",
+        (16, 208, 435, 535),
+        {"Category": ["PositionBand"], "Y": ["Entry gap", "Stream gap"]},
+        "PositionBand",
     )
     visual(
         8,
-        "clusteredColumnChart",
-        "Late rate by arrival month",
-        (543, 208, 720, 215),
-        {"Category": ["Month"], "Y": ["Late rate"]},
+        "lineChart",
+        "Share of Australian Top 20 outside global Top 20",
+        (464, 208, 800, 254),
+        {"Category": ["Month"], "Y": ["Entry gap", "Stream gap"]},
         "Month",
     )
     visual(
         9,
         "tableEx",
-        "Route detail and severity",
-        (543, 436, 720, 307),
+        "Australian chart entries and streams by month",
+        (464, 475, 800, 268),
         {
             "Values": [
-                "Lane",
-                "Delivered orders",
-                "Late orders",
-                "Late rate",
-                "At least 7 days late",
-                "Share of late orders",
+                "Month",
+                "Chart entries",
+                "Outside entries",
+                "Entry gap",
+                "AU streams",
+                "Outside streams",
+                "Stream gap",
             ]
         },
-        "Late orders",
+        "Month",
     )
 
 

@@ -9,8 +9,8 @@ INK, MUTED, LINE, WHITE = "#102f40", "#475f70", "#d5e2e7", "#ffffff"
 TEAL, BLUE, ORANGE = "#006c65", "#2858ad", "#b04420"
 
 
-def data(project, stem):
-    with (ROOT / project / "results" / f"{stem}.csv").open() as f:
+def data(stem):
+    with (ROOT / "results" / f"{stem}.csv").open(encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -35,18 +35,9 @@ class Figure:
         )
 
     def box(self, x, y, w, h, c):
-        self.items.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="{c}"/>')
-
-    def dot(self, x, y, c):
         self.items.append(
-            f'<circle cx="{x:.2f}" cy="{y}" r="9" fill="{c}" stroke="white" stroke-width="2"/>'
+            f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="{c}"/>'
         )
-
-    def interval(self, left, right, x, y, c):
-        self.box(left, y - 2, right - left, 4, c)
-        for edge in [left, right]:
-            self.box(edge - 1, y - 8, 2, 16, c)
-        self.dot(x, y, c)
 
     def finish(self, name, note):
         self.box(42, self.h - 60, 992, 1, LINE)
@@ -58,108 +49,130 @@ class Figure:
         )
 
 
-def delivery():
-    d = data("delivery", "policy")
-    labels = {"count": "Past delays", "volume": "Order volume", "rate": "Delay rate"}
-    f = Figure(
-        "Which five routes cover the most late orders?",
-        "Bars show the share of later delays on each shortlist. Ranking by count wins on reach, while ranking by rate has a higher concentration of delays.",
-        ("01 / DELIVERY OPERATIONS", "OLIST / MAY – AUG 2018"),
-        TEAL,
-        402,
-    )
-    f.text(42, 138, "Ranked by", 17)
-    f.text(235, 138, "Share of all late orders", 17)
-    f.text(853, 138, "Late orders", 17, anchor="end")
-    f.text(1034, 138, "Within-route rate", 17, anchor="end")
-    for i, key in enumerate(labels):
-        row = next(r for r in d if r["rule"] == key and r["budget"] == "5")
-        shade = TEAL if not i else "#647e90"
-        y = 183 + i * 61
-        p = float(row["capture"])
-        f.text(42, y + 7, labels[key], 21, INK, 700 if not i else 400)
-        f.box(235, y - 12, 420, 24, "#e0e8ec")
-        f.box(235, y - 12, p * 420, 24, shade)
-        f.text(674, y + 7, f"{p:.1%}", 20, shade, 700)
-        f.text(853, y + 7, row["late"], 21, INK, 700, "end")
-        f.text(1034, y + 7, f"{float(row['late_rate']):.2%}", 21, INK, 400, "end")
-    total = sum(int(row["late"]) for row in data("delivery", "monthly"))
-    f.finish(
-        "delivery",
-        f"Each bar uses the same {total:,} late orders. The final column uses only the orders on the five selected routes.",
-    )
-
-
-def brisbane():
-    d = data("brisbane", "comparison")
-    f = Figure(
-        "How much does the 9 am model improve on the baseline?",
-        "Points show the estimated reduction in weighted errors per 100 days. Lines show 95% paired block bootstrap intervals.",
-        ("02 / FIELD PLANNING", "BRISBANE / JAN 2015 – JUN 2017"),
+def games():
+    d = data("games_scope")[:3]
+    fig = Figure(
+        "The sales lead changes when both consoles share the title",
+        "Xbox 360 leads with all listed rows and after ambiguous keys are removed. PS3 leads by 9.90 million copies for the same 675 releases.",
+        ("01   /   VIDEO GAMES", "PS3 AND XBOX 360    /    RELEASES FROM 2007 TO 2013"),
         BLUE,
-        465,
+        398,
     )
-    f.text(42, 133, "Cost of a miss", 17)
-    f.text(245, 133, "Fewer penalty units per 100 days", 17)
-    f.text(1034, 133, "Estimate  [95% interval]", 17, anchor="end")
-
-    def scale(n):
-        return 245 + 13 * n
-
-    for tick in [0, 10, 20, 30, 40]:
-        f.box(scale(tick), 155, 1, 194, LINE if tick else MUTED)
-        f.text(scale(tick), 376, str(tick), 16, anchor="middle")
-    for i, r in enumerate(d):
-        lo, hi, x = [float(r[k]) for k in ["low", "high", "units_avoided_per_100"]]
-        y = 177 + 50 * i
-        strong = int(r["miss_cost"]) == 4
-        shade = BLUE if strong else "#557382"
-        f.text(42, y + 7, r["miss_cost"] + "× false alarm", 20, INK, 700 if strong else 400)
-        f.interval(scale(lo), scale(hi), scale(x), y, shade)
-        f.text(
-            1034, y + 7, f"{x:.1f}   [{lo:.1f}, {hi:.1f}]", 20, shade, 700 if strong else 400, "end"
+    for x, label in [(42, "Catalogue"), (370, "Xbox 360 leads"), (650, "PS3 leads")]:
+        fig.text(x, 142, label, 17, MUTED, 700)
+    for x, label in [(915, "Xbox 360"), (1034, "PS3")]:
+        fig.text(x, 142, label, 17, MUTED, 700, "end")
+    centre = 540
+    for j, (row, name) in enumerate(
+        zip(d, ["All listed releases", "Unique keys only", "675 matched releases"])
+    ):
+        y = 185 + 61 * j
+        gap = float(row["Gap_m"])
+        length = gap * 19.5
+        tone = BLUE if gap > 0 else TEAL
+        fig.text(42, y + 6, name, 20, INK, 700 if j == 2 else 400)
+        fig.box(centre + min(length, 0), y - 12, abs(length), 24, tone)
+        fig.text(
+            centre + length + (9 if gap > 0 else -9),
+            y + 6,
+            f"{abs(gap):.2f}m",
+            19,
+            tone,
+            700,
+            "start" if gap > 0 else "end",
         )
-    f.finish(
-        "brisbane",
-        "Each false alarm costs one unit. A positive result favours logistic regression. The intervals use 14-day blocks.",
+        for x, field in [(915, "Xbox_m"), (1034, "PS3_m")]:
+            fig.text(x, y + 6, f"{float(row[field]):,.2f}", 20, INK, 400, "end")
+    fig.box(centre - 1, 154, 2, 174, INK)
+    fig.finish(
+        "games",
+        "Millions of copies. The last row compares games with the same title and release year on both platforms.",
     )
 
 
-def retention():
-    d = data("retention", "effects")
-    f = Figure(
-        "Did more players return after moving the gate?",
-        "Both estimates favour level 30. The day-seven interval lies below zero. Day one's interval crosses zero.",
-        ("03 / PRODUCT EXPERIMENT", "COOKIE CATS / 90,189 PLAYERS"),
+def movies():
+    d = sorted(
+        [r for r in data("movies_genres") if int(r["complete"]) >= 50],
+        key=lambda r: float(r["total_gross"]),
+        reverse=True,
+    )
+    fig = Figure(
+        "Three ways to rank the same eight movie genres",
+        "Action leads in total gross, animation in median gross and horror in median gross divided by production budget.",
+        ("02   /   MOVIES", "MOVIE INDUSTRY    /    2010–2019"),
         ORANGE,
-        377,
+        572,
     )
-    f.text(42, 135, "Retention", 17)
-    f.text(193, 135, "Level 40 minus level 30, percentage points", 17)
-    f.text(1034, 135, "Estimate  [95% interval]", 17, anchor="end")
-
-    def scale(n):
-        return 625 + 288 * n
-
-    for tick in [-1.5, -1, -0.5, 0, 0.5]:
-        f.box(scale(tick), 154, 2 if tick == 0 else 1, 107, MUTED if tick == 0 else LINE)
-        f.text(scale(tick), 289, f"{tick:g}", 16, anchor="middle")
+    fig.text(42, 137, "Genre", 17, MUTED, 700)
+    fig.text(244, 137, "Films", 17, MUTED, 700, "end")
     for i, r in enumerate(d):
-        y = 182 + 56 * i
-        lo, hi, x = [float(r[k]) * 100 for k in ["lower95", "upper95", "diff"]]
-        shade = ORANGE if not i else "#567584"
-        f.text(42, y + 7, "Day " + r["metric"][-1], 21, INK, 700 if not i else 400)
-        f.interval(scale(lo), scale(hi), scale(x), y, shade)
-        f.text(
-            1034, y + 7, f"{x:.2f}   [{lo:.2f}, {hi:.2f}]", 20, shade, 700 if not i else 400, "end"
-        )
-    f.finish(
-        "retention",
-        "Zero means equal retention. Confirm the intended allocation and event logging before a rollout decision.",
+        y = 178 + 43 * i
+        if i % 2 == 0:
+            fig.box(35, y - 22, 1010, 41, "#EBF1F4")
+        fig.text(42, y + 6, r["genre"], 19, INK, 400)
+        fig.text(244, y + 6, r["titles"], 18, MUTED, 400, "end")
+    for x, key, div, title, tone in [
+        (290, "total_gross", 1e9, "Gross ($bn)", BLUE),
+        (550, "median_gross", 1e6, "Median gross ($m)", TEAL),
+        (810, "median_x", 1, "Median gross / budget", ORANGE),
+    ]:
+        fig.text(x, 137, title, 17, MUTED, 700)
+        v = [float(r[key]) / div for r in d]
+        for i, num in enumerate(v):
+            y = 178 + 43 * i
+            fig.box(
+                x, y - 7, 139 * num / max(v), 14, tone if num == max(v) else "#9DB2BE"
+            )
+            label = f"{num:.2f}×" if div == 1 else f"{num:.1f}"
+            fig.text(
+                x + 217,
+                y + 6,
+                label,
+                19,
+                tone if num == max(v) else INK,
+                700 if num == max(v) else 400,
+                "end",
+            )
+    fig.finish(
+        "movies",
+        "Scales differ by column. Gross uses reported values. Multiples use films with a recorded gross and budget.",
+    )
+
+
+def music():
+    d = data("music_bands")
+    fig = Figure(
+        "Where does the global Top 20 miss Australian hits?",
+        "Of 1,800 Australian entries at positions 16 to 20, 1,107 were outside the global Top 20 on the same date.",
+        ("03   /   MUSIC", "SPOTIFY    /    360 SHARED DATES IN 2017"),
+        TEAL,
+        453,
+    )
+    fig.text(42, 139, "Australian rank", 17, MUTED, 700)
+    fig.text(245, 139, "Share outside global Top 20", 17, MUTED, 700)
+    fig.text(844, 139, "Entries", 17, MUTED, 700, "end")
+    fig.text(1034, 139, "Streams", 17, MUTED, 700, "end")
+    for j, b in enumerate(sorted({r["band"] for r in d})):
+        group = [r for r in d if r["band"] == b]
+        n, miss, plays = [
+            sum(int(r[k]) for r in group)
+            for k in ["entries", "outside_entries", "outside_streams"]
+        ]
+        y = 186 + j * 57
+        tone = TEAL if j == 3 else "#587587"
+        fig.text(42, y + 6, b, 21, INK, 700 if j == 3 else 400)
+        fig.box(245, y - 11, 396, 22, "#DCE6EB")
+        fig.box(245, y - 11, 396 * miss / n, 22, tone)
+        fig.text(658, y + 6, f"{miss / n:.1%}", 20, tone, 700)
+        fig.text(844, y + 6, f"{miss:,}", 20, INK, 400, "end")
+        fig.text(1034, y + 6, f"{plays / 1e6:.2f}m", 20, INK, 400, "end")
+    fig.finish(
+        "music",
+        f"Each band contains {n:,} Australian chart entries. The last two columns count only entries outside the global Top 20.",
     )
 
 
 if __name__ == "__main__":
-    delivery()
-    brisbane()
-    retention()
+    games()
+    movies()
+    music()

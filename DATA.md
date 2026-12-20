@@ -1,27 +1,32 @@
-# Data sources and scope
+# Kaggle data and metric definitions
 
-The Python loader reads six CSV files inside three public Kaggle archives. Only derived summaries are committed. Each source remains subject to its own terms. The studies are independent demonstrations and have no affiliation with the publishers.
+Each notebook fetches a single public Kaggle ZIP. If Kaggle asks you to sign in, follow the source link and save the original ZIP with the listed filename inside `data/` next to the notebooks. Run the notebook again. Do not upload the original files to GitHub.
 
-| Study | Source and credit | Archive under `data/` | Input |
+| Source | Archive name | CSV and snapshot size | Publisher’s Kaggle licence label |
 | --- | --- | --- | --- |
-| Delivery | [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) | `brazilian-ecommerce.zip` | Orders, items, sellers, customers |
-| Rain | [Rain in Australia, Joe Young](https://www.kaggle.com/datasets/jsphyg/weather-dataset-rattle-package) | `weather-dataset-rattle-package.zip` | weatherAUS.csv |
-| Retention | [Mobile Games A/B Testing, Aurelia Sui](https://www.kaggle.com/datasets/yufengsui/mobile-games-ab-testing) | `mobile-games-ab-testing.zip` | cookie_cats.csv |
+| [Video Game Sales](https://www.kaggle.com/datasets/gregorut/videogamesales) by Gregory Smith, VGChartz | `videogamesales.zip` | vgsales.csv, 16,598 rows, version 2 | Unknown |
+| [Movie Industry](https://www.kaggle.com/datasets/danielgrijalvas/movies) by Daniel Grijalva, IMDb | `movies.zip` | movies.csv, 7,668 rows, version 2 | CC0 |
+| [Spotify’s Worldwide Daily Song Ranking](https://www.kaggle.com/datasets/edumucelli/spotifys-worldwide-daily-song-ranking) by Eduardo, Spotify Charts | `spotifys-worldwide-daily-song-ranking.zip` | data.csv, 3,441,197 rows, version 3 | Unknown |
 
-### Delivery
+The row counts above come from reading the downloaded files. The Movie Industry description refers to an earlier number of films. Each source retains its own terms. The repository publishes derived summaries, limited examples and analysis code. The archive checks in [audit.py](audit.py) hash the actual CSV bytes so a ZIP packaging change alone does not cause a mismatch.
 
-Olist released the source under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The Olist-derived summaries, charts and embedded Power BI data here carry the same licence. Changes include aggregating item origins, filtering arrivals, comparing promised and actual dates and pooling smaller routes. No individual order, seller or buyer records are distributed.
+## 01 · Game releases
 
-### Brisbane
+- **Scope.** The catalogue contains 2,074 PS3 or Xbox 360 records dated 2007–2013. Release year describes when the game launched. Sales are the accumulated estimates in the source snapshot, expressed in millions of copies.
+- **Matching.** Two PS3 rows share the title and year for *Madden NFL 13*. Removing both leaves 2,072 unique keys. The outer join identifies 675 pairs, 386 PS3-only rows and 336 Xbox-only rows. “Only” refers to this cleaned extract. The data cannot establish exclusivity.
+- **Measures.** The signed gap is PS3 sales minus Xbox 360 sales. Count a win if one platform's figure is higher at the source precision. Ties include zero on both sides. Use the global field directly because regional estimates are rounded.
+- **Outputs.** [Scope](results/games_scope.csv), [region](results/games_regions.csv), [regional crossover](results/games_crossover.csv), [genre and market](results/games_genres.csv). The crossover table has North America in rows and Europe in columns.
 
-Australian Bureau of Meteorology observations, compiled by Graham Williams for Rattle and shared on Kaggle by Joe Young. The data card specifies Commonwealth of Australia copyright. The study uses only Brisbane rows and publishes model diagnostics. See the source card for use conditions. The forecast target is strictly more than 1 mm in the 24 hours ending at 9 am the next day.
+## 02 · Films
 
-### Retention
+- **Scope.** Select 2010–2019 using the source year. Each year contributes 200 films. The 2,000 entries have distinct combinations of title, year and director. Use the main genre as supplied. The sample does not cover the entire industry.
+- **Missing data.** Eight films lack gross and 481 lack a budget. Five are missing both. Use the 1,992 reported grosses for gross metrics and 1,516 complete pairs for multiples. Report the original dollars without inflation adjustment.
+- **Measures.** The multiple is each film’s gross divided by its reported production budget. Take the median across eligible films. The three-times threshold is a reporting convention. Coverage is the count of complete pairs divided by the number of titles.
+- **Outputs.** [All 16 genres](results/movies_genres.csv), [two five-year periods](results/movies_periods.csv), [budget floors](results/movies_floors.csv). The latter two keep the same eight genres selected at 50 complete pairs or more.
 
-The Kaggle card credits [DataCamp](https://www.datacamp.com/projects/184) for the Cookie Cats experiment and lists the licence as unknown. This repository contains statistical findings and code only. Obtain the data directly from the source. Player IDs never leave the local analysis.
+## 03 · Chart overlap
 
-### Reproducibility
-
-The six CSV checksums in [sources.py](sources.py) pin the input bytes. If Kaggle asks you to sign in or the download is unavailable, download the files from the links above and use the exact archive names in the table. The runner verifies both manual and automatic downloads. A checksum error means the source may have changed. Compare the schema, filters and results before accepting a new version.
-
-The findings describe historical samples. These projects do not assert employer endorsement, realised savings or production deployment.
+- **Scope.** Restrict to Australian and global Spotify charts in 2017. Keep only dates with 200 unique recordings, all positions from 1 to 200 and positive stream counts on each chart. The Australian file covers 362 days, the global chart covers 360 and 360 dates overlap.
+- **Missing data.** Exclude 23 February, 6 March, 30–31 May and 2 June. Preserve three Australian Top 20 entries with blank track labels because their recording IDs are usable. Match IDs and dates exactly. An absent worldwide match has an unknown rank outside the published 200.
+- **Measures.** The entry gap is the share of Australian Top 20 positions outside the same-day global Top 20. The stream gap weights these positions by their Australian streams. The shortlist table changes the worldwide cutoff while holding Australia at 20. Recalculate shares from summed counts after each filter.
+- **Outputs.** [Monthly gaps](results/music_monthly.csv), [global shortlist coverage](results/music_shortlist.csv), [month and Australian position](results/music_bands.csv). The [Power BI project](bi/) uses only the last table.
