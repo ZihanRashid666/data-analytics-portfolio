@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1080" height="465" viewBox="0 0 1080 465">
+<title id="title">How much does the 9 am model improve on the baseline?</title><desc id="desc">Points show the estimated reduction in weighted errors per 100 days. Lines show 95% paired block bootstrap intervals.</desc>
+<rect width="1080" height="465" fill="#f6f9fa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="8" height="465" fill="#2858ad"/>
+<text x="42" y="41" fill="#2858ad" font-size="16" font-weight="700" text-anchor="start">02 / FIELD PLANNING</text>
+<text x="1034" y="41" fill="#2858ad" font-size="16" font-weight="700" text-anchor="end">BRISBANE / JAN 2015 – JUN 2017</text>
+<text x="42" y="87" fill="#102f40" font-size="31" font-weight="700" text-anchor="start">How much does the 9 am model improve on the baseline?</text>
+<text x="42" y="133" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">Cost of a miss</text>
+<text x="245" y="133" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">Fewer penalty units per 100 days</text>
+<text x="1034" y="133" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">Estimate  [95% interval]</text>
+<rect x="245" y="155" width="1" height="194" fill="#475f70"/>
+<text x="245" y="376" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<rect x="375" y="155" width="1" height="194" fill="#d5e2e7"/>
+<text x="375" y="376" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">10</text>
+<rect x="505" y="155" width="1" height="194" fill="#d5e2e7"/>
+<text x="505" y="376" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">20</text>
+<rect x="635" y="155" width="1" height="194" fill="#d5e2e7"/>
+<text x="635" y="376" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">30</text>
+<rect x="765" y="155" width="1" height="194" fill="#d5e2e7"/>
+<text x="765" y="376" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">40</text>
+<text x="42" y="184" fill="#102f40" font-size="20" font-weight="400" text-anchor="start">1× false alarm</text>
+<rect x="266.836" y="175" width="53.4446" height="4" fill="#557382"/>
+<rect x="265.836" y="169" width="2" height="16" fill="#557382"/>
+<rect x="319.28" y="169" width="2" height="16" fill="#557382"/>
+<circle cx="293.09" cy="177" r="9" fill="#557382" stroke="white" stroke-width="2"/>
+<text x="1034" y="184" fill="#557382" font-size="20" font-weight="400" text-anchor="end">3.7   [1.7, 5.8]</text>
+<text x="42" y="234" fill="#102f40" font-size="20" font-weight="400" text-anchor="start">2× false alarm</text>
+<rect x="261.049" y="225" width="114.827" height="4" fill="#557382"/>
+<rect x="260.049" y="219" width="2" height="16" fill="#557382"/>
+<rect x="374.876" y="219" width="2" height="16" fill="#557382"/>
+<circle cx="317.87" cy="227" r="9" fill="#557382" stroke="white" stroke-width="2"/>
+<text x="1034" y="234" fill="#557382" font-size="20" font-weight="400" text-anchor="end">5.6   [1.2, 10.1]</text>
+<text x="42" y="284" fill="#102f40" font-size="20" font-weight="700" text-anchor="start">4× false alarm</text>
+<rect x="388.799" y="275" width="219.739" height="4" fill="#2858ad"/>
+<rect x="387.799" y="269" width="2" height="16" fill="#2858ad"/>
+<rect x="607.537" y="269" width="2" height="16" fill="#2858ad"/>
+<circle cx="498.59" cy="277" r="9" fill="#2858ad" stroke="white" stroke-width="2"/>
+<text x="1034" y="284" fill="#2858ad" font-size="20" font-weight="700" text-anchor="end">19.5   [11.1, 28.0]</text>
+<text x="42" y="334" fill="#102f40" font-size="20" font-weight="400" text-anchor="start">8× false alarm</text>
+<rect x="460.197" y="325" width="253.273" height="4" fill="#557382"/>
+<rect x="459.197" y="319" width="2" height="16" fill="#557382"/>
+<rect x="712.47" y="319" width="2" height="16" fill="#557382"/>
+<circle cx="588.95" cy="327" r="9" fill="#557382" stroke="white" stroke-width="2"/>
+<text x="1034" y="334" fill="#557382" font-size="20" font-weight="400" text-anchor="end">26.5   [16.6, 36.0]</text>
+<rect x="42" y="405" width="992" height="1" fill="#d5e2e7"/>
+<text x="42" y="441" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">Each false alarm costs one unit. A positive result favours logistic regression. The intervals use 14-day blocks.</text>
+</g></svg>

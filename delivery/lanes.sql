@@ -32,7 +32,7 @@ SELECT *,
        CAST(JULIANDAY(arrival) - JULIANDAY(promised) AS INTEGER) AS delay
 FROM joined;
 
--- Lock both rankings using earlier arrivals only. Ties break by lane name.
+-- Lock all three rankings using earlier arrivals only. Ties break by lane name.
 CREATE TABLE ranks AS
 WITH prior AS (
     SELECT lane, COUNT(*) AS orders, SUM(delay > 0) AS late

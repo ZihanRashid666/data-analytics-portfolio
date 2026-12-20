@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1080" height="402" viewBox="0 0 1080 402">
+<title id="title">Which five routes cover the most late orders?</title><desc id="desc">Bars show the share of later delays on each shortlist. Ranking by count wins on reach, while ranking by rate has a higher concentration of delays.</desc>
+<rect width="1080" height="402" fill="#f6f9fa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="8" height="402" fill="#006c65"/>
+<text x="42" y="41" fill="#006c65" font-size="16" font-weight="700" text-anchor="start">01 / DELIVERY OPERATIONS</text>
+<text x="1034" y="41" fill="#006c65" font-size="16" font-weight="700" text-anchor="end">OLIST / MAY – AUG 2018</text>
+<text x="42" y="87" fill="#102f40" font-size="31" font-weight="700" text-anchor="start">Which five routes cover the most late orders?</text>
+<text x="42" y="138" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">Ranked by</text>
+<text x="235" y="138" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">Share of all late orders</text>
+<text x="853" y="138" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">Late orders</text>
+<text x="1034" y="138" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">Within-route rate</text>
+<text x="42" y="190" fill="#102f40" font-size="21" font-weight="700" text-anchor="start">Past delays</text>
+<rect x="235" y="171" width="420" height="24" fill="#e0e8ec"/>
+<rect x="235" y="171" width="231.165" height="24" fill="#006c65"/>
+<text x="674" y="190" fill="#006c65" font-size="20" font-weight="700" text-anchor="start">55.0%</text>
+<text x="853" y="190" fill="#102f40" font-size="21" font-weight="700" text-anchor="end">841</text>
+<text x="1034" y="190" fill="#102f40" font-size="21" font-weight="400" text-anchor="end">5.48%</text>
+<text x="42" y="251" fill="#102f40" font-size="21" font-weight="400" text-anchor="start">Order volume</text>
+<rect x="235" y="232" width="420" height="24" fill="#e0e8ec"/>
+<rect x="235" y="232" width="214.398" height="24" fill="#647e90"/>
+<text x="674" y="251" fill="#647e90" font-size="20" font-weight="700" text-anchor="start">51.0%</text>
+<text x="853" y="251" fill="#102f40" font-size="21" font-weight="700" text-anchor="end">780</text>
+<text x="1034" y="251" fill="#102f40" font-size="21" font-weight="400" text-anchor="end">5.04%</text>
+<text x="42" y="312" fill="#102f40" font-size="21" font-weight="400" text-anchor="start">Delay rate</text>
+<rect x="235" y="293" width="420" height="24" fill="#e0e8ec"/>
+<rect x="235" y="293" width="56.8979" height="24" fill="#647e90"/>
+<text x="674" y="312" fill="#647e90" font-size="20" font-weight="700" text-anchor="start">13.5%</text>
+<text x="853" y="312" fill="#102f40" font-size="21" font-weight="700" text-anchor="end">207</text>
+<text x="1034" y="312" fill="#102f40" font-size="21" font-weight="400" text-anchor="end">8.34%</text>
+<rect x="42" y="342" width="992" height="1" fill="#d5e2e7"/>
+<text x="42" y="378" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">Each bar uses the same 1,528 late orders. The final column uses only the orders on the five selected routes.</text>
+</g></svg>
